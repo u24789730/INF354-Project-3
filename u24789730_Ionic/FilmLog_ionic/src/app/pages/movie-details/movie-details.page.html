@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ movie.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <img *ngIf="movie.poster && movie.poster !== 'N/A'" [src]="movie.poster" />
+    <ion-card-header>
+      <ion-card-title>{{ movie.title }}</ion-card-title>
+      <ion-card-subtitle>{{ movie.year }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Genre:</strong> {{ movie.genre }}</p>
+      <p><strong>Cast:</strong> {{ movie.actors }}</p>
+      <ion-button color="primary" (click)="addToWatchlist()">+ Add to Watchlist</ion-button>
+      <ion-button color="success" (click)="addToWatched()">Mark as Watched</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

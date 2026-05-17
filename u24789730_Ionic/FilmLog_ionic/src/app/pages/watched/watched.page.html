@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Watched</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+  <p *ngIf="!loading && watched.length === 0" class="ion-padding">No watched movies yet.</p>
+
+  <ion-list>
+    <ion-item *ngFor="let movie of watched">
+      <ion-thumbnail slot="start" (click)="goToDetails(movie)">
+        <img *ngIf="movie.poster && movie.poster !== 'N/A'" [src]="movie.poster"/>
+      </ion-thumbnail>
+      <ion-label (click)="goToDetails(movie)">
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.year }}</p>
+        <p>Watched {{ movie.timesWatched }} time(s)</p>
+      </ion-label>
+      <ion-button fill="clear" color="primary" (click)="incrementCount(movie)">
+        <ion-icon name="add-circle"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="medium" (click)="resetCount(movie)">
+        <ion-icon name="refresh"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="danger" (click)="removeFromWatched(movie)">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

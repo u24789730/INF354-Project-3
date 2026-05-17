@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Statistics</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <p *ngIf="watched.length === 0" class="ion-padding">No watched movies yet. Watch some to see your statistics.</p>
+
+  <ion-card *ngIf="watched.length > 0">
+    <ion-card-header>
+      <ion-card-title>Top Genres</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas #pieCanvas></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="watched.length > 0">
+    <ion-card-header>
+      <ion-card-title>Times Watched per Movie</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas #barCanvas></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="watched.length > 0">
+    <ion-card-header>
+      <ion-card-title>Watched Movies</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Genre</th>
+            <th>Times Watched</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let movie of watched">
+            <td>{{ movie.title }}</td>
+            <td>{{ movie.year }}</td>
+            <td>{{ movie.genre }}</td>
+            <td>{{ movie.timesWatched }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

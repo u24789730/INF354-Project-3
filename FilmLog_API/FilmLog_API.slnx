@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FilmLog_API/FilmLog_API.csproj" />
+  <Project Path="FilmLog_API.Tests/FilmLog_API.Tests.csproj" />
+</Solution>

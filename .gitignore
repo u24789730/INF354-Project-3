@@ -1,0 +1,33 @@
+# Backend build output
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+
+# SQLite database file (auto-recreated on run)
+**/*.db
+**/*.db-shm
+**/*.db-wal
+
+# Frontend dependencies and build cache
+**/node_modules/
+**/.angular/
+**/www/
+**/dist/
+**/coverage/
+**/.sourcemaps/
+
+# IDE & OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# AI tooling
+.claude/
+.clod/
+
+# Log files
+*.log
+npm-debug.log*

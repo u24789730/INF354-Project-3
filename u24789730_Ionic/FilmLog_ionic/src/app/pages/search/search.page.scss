@@ -1,0 +1,43 @@
+.welcome {
+  padding: 20px 16px 10px;
+  
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(ion-color-primary);
+    margin: 0;
+  }
+
+  p {
+    font-size: 14px;
+    color: #aaaaaa;
+    margin: 4px 0 0;
+  }
+}
+
+ion-thumbnail {
+  size: 80px;
+  margin: 8px;
+}
+
+ion-item {
+  background: #1f1f1f;
+  border-color: #333333;
+}
+
+ion-label h2 {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+ion-label p {
+  color: #aaaaaa;
+}
+
+ion-searchbar {
+  --color: #ffffff;
+  --placeholder-color: #aaaaaa;
+  --background: #1f1f1f;
+  --icon-color: #ffffff;
+  --clear-button-color: #ffffff;
+}

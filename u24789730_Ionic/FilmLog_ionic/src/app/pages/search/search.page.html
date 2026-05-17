@@ -1,0 +1,24 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Search Movies</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-searchbar [(ngModel)]="query" placeholder="Enter a movie title"></ion-searchbar>
+  <ion-button expand="block" (click)="search()" [disabled]="loading">Search</ion-button>
+
+  <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+
+  <ion-card *ngIf="result" (click)="goToDetails(result)">
+    <img *ngIf="result.poster && result.poster !== 'N/A'" [src]="result.poster" />
+    <ion-card-header>
+      <ion-card-title>{{ result.title }}</ion-card-title>
+      <ion-card-subtitle>{{ result.year }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Genre:</strong> {{ result.genre }}</p>
+      <p><strong>Cast:</strong> {{ result.actors }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
